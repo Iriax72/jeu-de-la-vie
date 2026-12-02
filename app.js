@@ -8,7 +8,7 @@ let x = 0;
 let y = 0;
 
 // Init
-const cells = [
+let cells = [
     {x: 5, y: 5},
     {x: 6, y: 5},
     {x: 7, y: 5},
@@ -19,7 +19,7 @@ const cells = [
 
 // EventListeners
 canvas.addEventListener('wheel', (event) => {
-    cellSize -= 0.001 * event.deltaY;
+    cellSize -= Math.max(3, 0.001 * event.deltaY);
 });
 
 // Utilitaire
@@ -65,12 +65,13 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
 
 // Update
 function update(cells) {
+    newCells = [...cells];
 
     // Règle 1: Une cellule dont le nombre de voisins n'est ni 2 ni 3 meurt.
     cells.forEach(cell => {
         const alifeNeighbors = getAlifeNeighborsCount(cell.x, cell.y);
         if (alifeNeighbors !== 2 && alifeNeighbors !== 3) {
-            cells = cells.filter(c => c !== cell);
+            newCells = newCells.filter(c => c !== cell);
         }
     });
 
@@ -81,9 +82,11 @@ function update(cells) {
     })
     potentialNewCells.forEach(cell => {
         if (getAlifeNeighborsCount(cell.x, cell.y) === 3) {
-            cells.push(cell);
+            newCells.push(cell);
         }
     });
+
+    cells = newCells;
 
 }
 
