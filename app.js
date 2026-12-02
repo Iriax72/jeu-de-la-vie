@@ -9,9 +9,12 @@ let y = 0;
 
 // Init
 const cells = [
-    {x: 0, y: 3},
-    {x: 1, y: 3},
-    {x: 2, y: 2}
+    {x: 5, y: 5},
+    {x: 6, y: 5},
+    {x: 7, y: 5},
+    {x: 6, y: 6},
+    {x: 7, y: 6},
+    {x: 8, y: 6}
 ];
 
 // EventListeners
@@ -24,13 +27,36 @@ function isAlife(x, y) {
     return cells.some(cell => cell.x == x && cell.y == y);
 }
 
+function getNeightbors(x, y) {
+    return [
+        {x: x - 1, y: y - 1},
+        {x: x, y: y - 1},
+        {x: x + 1, y: y - 1},
+        {x: x - 1, y: y},
+        {x: x + 1, y: y},
+        {x: x - 1, y: y + 1},
+        {x: x, y: y + 1},
+        {x: x + 1, y: y + 1}
+    ];
+}
+
+function getAlifeNeighborsCount(x, y) {
+    let alifeNeighbors = 0;
+    getNeightbors(x, y).forEach(neighbor => {
+        if (isAlife(neighbor.x, neighbor.y)) {
+            alifeNeighbors++;
+        }
+    });
+    return alifeNeighbors;
+}
+
 // Draw
 function draw(ctx, cellSize = 20, x = 0, y = 0) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, canvas.width, canvas.height)
-    for (let i = 0; i < window.innerWidth / cellSize; i++) {
-        for (let j = 0; j < window.innerHeight / cellSize; j++) {
+    for (let i = 0; i < canvas.width / cellSize; i++) {
+        for (let j = 0; j < canvas.height / cellSize; j++) {
             ctx.fillStyle = isAlife(i, j) ? 'white' : 'black';
             ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize)
         }
@@ -39,6 +65,25 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
 
 // Update
 function update(cells) {
+
+    // Règle 1: Une cellule dont le nombre de voisins n'est ni 2 ni 3 meurt.
+    cells.forEach(cell => {
+        const alifeNeighbors = getAlifeNeighborsCount(cell.x, cell.y);
+        if (alifeNeighbors !== 2 && alifeNeighbors !== 3) {
+            cells = cells.filter(c => c !== cell);
+        }
+    });
+
+    // Règle 2: Une cellule morte avec exactement 3 voisins vivants le devient.
+    let potentialNewCells = [];
+    cells.forEach(cell => {
+        potentialNewCells = potentialNewCells.concat(getNeightbors(cell.x, cell.y));
+    })
+    potentialNewCells.forEach(cell => {
+        if (getAlifeNeighborsCount(cell.x, cell.y) === 3) {
+            cells.push(cell);
+        }
+    });
 
 }
 
