@@ -8,6 +8,8 @@ let x = 0;
 let y = 0;
 
 // Init
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
 const cells = new Set([
     {x: 5, y: 5},
     {x: 6, y: 5},
@@ -95,12 +97,22 @@ function update(cells) {
         }
     });
 
+    // Mettre à jour les cells
     newCells.forEach(cell => {
         cells.add(cell);
     });
     deadCells.forEach(cell => {
         cells.delete(cell);
     });
+
+    // Retirer les doublons
+    cells.forEach(cell => {
+        cells.forEach(otherCell => {
+            if (cell.x === otherCell.x && cell.y === otherCell.y && cell !== otherCell) {
+                cells.delete(otherCell);
+            }
+        })
+    })
 
 }
 
