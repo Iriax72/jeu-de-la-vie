@@ -1,8 +1,10 @@
 // DOM ref
 const canvas = document.querySelector('#main-canvas');
+const gridCheckbox = document.querySelector('#grid');
 
 // User's settings
 const updateTime = 1000;
+grid = gridCheckbox.checked;
 let cellSize = 20;
 const startX = 0;
 const startY = 0;
@@ -23,7 +25,7 @@ const cells = new Set([
     {x: 8, y: 6}
 ]);
 
-// EventListeners pour la navigation
+// EventListeners pour l'interface user
 canvas.addEventListener('mousedown', (event) => {
     mouseStartX = event.clientX;
     mouseStartY = event.clientY;
@@ -40,6 +42,9 @@ canvas.addEventListener('wheel', (event) => {
     cellSize -= 0.001 * event.deltaY;
     cellSize = Math.max(3, cellSize);
 });
+gridCheckbox.addEventListener('change', () => {
+    grid = gridCheckbox.checked;
+})
 
 // Utilitaire
 function isAlife(x, y) {
@@ -78,8 +83,19 @@ function getAlifeNeighborsCount(x, y) {
 
 // Draw
 function draw(ctx, cellSize = 20, x = 0, y = 0) {
+    // clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = 'black';
+    // draw grid
+    if (grid) {
+        for (let i = 0; i < canvas.width / cellSize; i++) {
+            ctx.fillRect(i * cellSize, 0, 1, canvas.height);
+        }
+        for (let j = 0; j < canvas.height / cellSize; j++) {
+            ctx.fillRect(0, j * cellSize, canvas.width, 1);
+        }
+    }
+    // draw cells
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     for (let i = x; i < x + canvas.width / cellSize; i++) {
         for (let j = y; j < y + canvas.height / cellSize; j++) {
