@@ -53,9 +53,10 @@ canvas.addEventListener('click', (event) => {
             y: Math.floor((event.clientY + y) / cellSize)
         });
     } else if (event.buttons === 2) {
-        cells.delete({
-            x: Math.floor((event.clientX + x) / cellSize),
-            y: Math.floor((event.clientY + y) / cellSize)
+        cells.forEach(cell => {
+            if (cell.x === Math.floor((event.clientX + x) / cellSize) && cell.y === Math.floor((event.clientY + y) / cellSize)) {
+                cells.delete(cell);
+            }
         });
     }
 });
