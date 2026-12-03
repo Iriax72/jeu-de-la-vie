@@ -86,21 +86,22 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
     // clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = 'black';
-    // draw grid
-    if (grid) {
-        for (let i = 0; i < canvas.width / cellSize; i++) {
-            ctx.fillRect(i * cellSize, 0, 1, canvas.height);
-        }
-        for (let j = 0; j < canvas.height / cellSize; j++) {
-            ctx.fillRect(0, j * cellSize, canvas.width, 1);
-        }
-    }
     // draw cells
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     for (let i = x; i < x + canvas.width / cellSize; i++) {
         for (let j = y; j < y + canvas.height / cellSize; j++) {
             ctx.fillStyle = isAlife(i, j) ? 'white' : 'black';
             ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize)
+        }
+    }
+    // draw grid
+    if (grid) {
+        ctx.fillStyle = 'grey';
+        for (let i = 0; i < canvas.width / cellSize; i++) {
+            ctx.fillRect(i*cellSize, 0, 1, canvas.height);
+        }
+        for (let j = 0; j < canvas.height / cellSize; j++) {
+            ctx.fillRect(0, j*cellSize, canvas.width, 1);
         }
     }
 }
