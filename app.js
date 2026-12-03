@@ -1,19 +1,19 @@
 // DOM ref
 const canvas = document.querySelector('#main-canvas');
 const gridCheckbox = document.querySelector('#grid');
+const creationModeCheckbox = document.querySelector('#creation-mode');
 
 // User's settings
 const updateTime = 1000;
-grid = gridCheckbox.checked;
 let cellSize = 20;
+
+// Initial state
 const startX = 0;
 const startY = 0;
 let mouseStartX = 0;
 let mouseStartY = 0;
 let x = startX;
 let y = startY;
-
-// Init
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 const cells = new Set([
@@ -26,25 +26,48 @@ const cells = new Set([
 ]);
 
 // EventListeners pour l'interface user
-canvas.addEventListener('mousedown', (event) => {
+canvas.addEventListener('pointerdown', (event) => {
     mouseStartX = event.clientX;
     mouseStartY = event.clientY;
 });
-canvas.addEventListener('mousemove', (event) => {
+canvas.addEventListener('pointermove', (event) => {
     if (event.buttons === 1) {
         const mouseX = event.clientX;
         const mouseY = event.clientY;
         x = startX - mouseX + mouseStartX;
         y = startY - mouseY + mouseStartY;
     }
-})
+});
 canvas.addEventListener('wheel', (event) => {
     cellSize -= 0.001 * event.deltaY;
     cellSize = Math.max(3, cellSize);
 });
+
+canvas.addEventListener('click', (event) => {
+    if (!creationModeCheckbox.checked) {
+        return;
+    }
+    if (event.buttons === 0) {
+        cells.add({
+            x: Math.floor((event.clientX + x) / cellSize),
+            y: Math.floor((event.clientY + y) / cellSize)
+        });
+    } else if (event.buttons === 2) {
+        cells.delete({
+            x: Math.floor((event.clientX + x) / cellSize),
+            y: Math.floor((event.clientY + y) / cellSize)
+        });
+    }
+});
+/*
+inutiles
 gridCheckbox.addEventListener('change', () => {
     grid = gridCheckbox.checked;
-})
+});
+creationModeCheckbox.addEventListener('change', () => {
+    creationMode = creationModeCheckbox.checked;
+});
+*/
 
 // Utilitaire
 function isAlife(x, y) {
@@ -95,7 +118,7 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
         }
     }
     // draw grid
-    if (grid) {
+    if (gridCheckbox.checked) {
         ctx.fillStyle = 'grey';
         for (let i = 0; i < canvas.width / cellSize; i++) {
             ctx.fillRect(i*cellSize, 0, 1, canvas.height);
