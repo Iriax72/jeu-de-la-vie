@@ -4,8 +4,12 @@ const canvas = document.querySelector('#main-canvas');
 // User's settings
 const updateTime = 1000;
 let cellSize = 20;
-let x = 0;
-let y = 0;
+const startX = 0;
+const startY = 0;
+let mouseStartX = 0;
+let mouseStartY = 0;
+let x = startX;
+let y = startY;
 
 // Init
 canvas.width = window.innerWidth;
@@ -19,7 +23,19 @@ const cells = new Set([
     {x: 8, y: 6}
 ]);
 
-// EventListeners
+// EventListeners pour la navigation
+canvas.addEventListener('mousedown', (event) => {
+    mouseStartX = event.clientX;
+    mouseStartY = event.clientY;
+});
+canvas.addEventListener('mousemove', (event) => {
+    if (event.buttons === 1) {
+        const mouseX = event.clientX;
+        const mouseY = event.clientY;
+        x = startX - mouseX + mouseStartX;
+        y = startY - mouseY + mouseStartY;
+    }
+})
 canvas.addEventListener('wheel', (event) => {
     cellSize -= 0.001 * event.deltaY;
     cellSize = Math.max(3, cellSize);
