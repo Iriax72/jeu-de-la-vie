@@ -6,7 +6,7 @@ const creationModeCheckbox = document.querySelector('#creation-mode');
 const speedRange = document.querySelector('#speed');
 
 // User's settings
-let updateInterval = speedRange.value; // [ms]
+let updateInterval = 4000 / speedRange.value; // [ms]
 let drawInterval = Math.min(updateInterval, 100); // [ms]
 let cellSize = 20; // [px]
 
