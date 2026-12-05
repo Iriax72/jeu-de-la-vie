@@ -5,17 +5,17 @@ const gridCheckbox = document.querySelector('#grid');
 const creationModeCheckbox = document.querySelector('#creation-mode');
 
 // User's settings
-const updateInterval = 1000;
-const drawInterval = 100;
-let cellSize = 20;
+const updateInterval = 1000; // [ms]
+const drawInterval = 100; // [ms]
+let cellSize = 20; // [px]
 
 // Initial state
-const startX = 0;
-const startY = 0;
-let mouseStartX = 0;
-let mouseStartY = 0;
-let x = startX;
-let y = startY;
+const startX = 0; // [px]
+const startY = 0; // [px]
+let mouseStartX = 0; // [px]
+let mouseStartY = 0; // [px]
+let x = startX / cellSize; // [cell]
+let y = startY / cellSize; // [cell]
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 const cells = new Set([
@@ -67,7 +67,7 @@ canvas.addEventListener('click', (event) => {
 function isAlife(x, y) {
     let ret = false;
     for (const cell of cells) {
-        if (cell.x == x && cell.y == y) {
+        if (cell.x === Math.floor(x) && cell.y === Math.floor(y)) {
             ret = true;
             break;
         }
@@ -103,14 +103,21 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
     // clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = 'black';
-    // draw cells
     ctx.fillRect(0, 0, canvas.width, canvas.height)
-    for (let i = 0; i < canvas.width / cellSize; i++) {
-        for (let j = 0; j < canvas.height / cellSize; j++) {
-            ctx.fillStyle = isAlife(i + Math.floor(x), j + Math.floor(y)) ? 'white' : 'black';
-            ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize);
+
+    // draw cells
+    for (let i = Math.floor(x) - 1; i < canvas.width / cellSize + 1; i++) {
+        for (let j = Math.floor(y) - 1; j < canvas.height / cellSize + 1; j++) {
+            ctx.fillStyle = isAlife(i, j) ? 'white' : 'black';
+            ctx.fillRect(
+                (i - x) * cellSize,
+                (j - y) * cellSize,
+                cellSize,
+                cellSize
+            );
         }
     }
+
     // draw grid
     if (gridCheckbox.checked) {
         ctx.fillStyle = 'grey';
