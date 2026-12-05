@@ -1,10 +1,12 @@
 // DOM ref
 const canvas = document.querySelector('#main-canvas');
+const ctx = canvas.getContext('2d');
 const gridCheckbox = document.querySelector('#grid');
 const creationModeCheckbox = document.querySelector('#creation-mode');
 
 // User's settings
-const updateTime = 1000;
+const updateInterval = 1000;
+const drawInterval = 200;
 let cellSize = 20;
 
 // Initial state
@@ -27,15 +29,15 @@ const cells = new Set([
 
 // EventListeners pour l'interface user
 canvas.addEventListener('pointerdown', (event) => {
-    mouseStartX = event.clientX;
-    mouseStartY = event.clientY;
+    mouseStartX = event.clientX + x * cellSize;
+    mouseStartY = event.clientY + y * cellSize;
 });
 canvas.addEventListener('pointermove', (event) => {
     if (event.buttons === 1) {
         const mouseX = event.clientX;
         const mouseY = event.clientY;
-        x = startX - mouseX + mouseStartX;
-        y = startY - mouseY + mouseStartY;
+        x = startX - (mouseX - mouseStartX) / cellSize;
+        y = startY - (mouseY - mouseStartY) / cellSize;
     }
 });
 canvas.addEventListener('wheel', (event) => {
@@ -60,15 +62,6 @@ canvas.addEventListener('click', (event) => {
         });
     }
 });
-/*
-inutiles
-gridCheckbox.addEventListener('change', () => {
-    grid = gridCheckbox.checked;
-});
-creationModeCheckbox.addEventListener('change', () => {
-    creationMode = creationModeCheckbox.checked;
-});
-*/
 
 // Utilitaire
 function isAlife(x, y) {
@@ -112,10 +105,10 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
     ctx.fillStyle = 'black';
     // draw cells
     ctx.fillRect(0, 0, canvas.width, canvas.height)
-    for (let i = x; i < x + canvas.width / cellSize; i++) {
-        for (let j = y; j < y + canvas.height / cellSize; j++) {
-            ctx.fillStyle = isAlife(i, j) ? 'white' : 'black';
-            ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize)
+    for (let i = 0; i < canvas.width / cellSize; i++) {
+        for (let j = 0; j < canvas.height / cellSize; j++) {
+            ctx.fillStyle = isAlife(i + Math.floor(x), j + Math.floor(y)) ? 'white' : 'black';
+            ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize);
         }
     }
     // draw grid
@@ -173,8 +166,11 @@ function update(cells) {
 
 }
 
-// Main loop
+// Main loops
 setInterval(() => {
     update(cells);
-    draw(canvas.getContext('2d'), cellSize, x, y);
-}, updateTime);
+}, updateInterval);
+
+setInterval(() => {
+    draw(ctx, cellSize, x, y);
+}, drawInterval);
