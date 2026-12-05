@@ -6,7 +6,7 @@ const creationModeCheckbox = document.querySelector('#creation-mode');
 
 // User's settings
 const updateInterval = 1000;
-const drawInterval = 200;
+const drawInterval = 100;
 let cellSize = 20;
 
 // Initial state
@@ -51,12 +51,12 @@ canvas.addEventListener('click', (event) => {
     }
     if (event.buttons === 0) {
         cells.add({
-            x: Math.floor((event.clientX + x) / cellSize),
-            y: Math.floor((event.clientY + y) / cellSize)
+            x: Math.floor(event.clientX / cellSize + x),
+            y: Math.floor(event.clientY / cellSize + y)
         });
     } else if (event.buttons === 2) {
         cells.forEach(cell => {
-            if (cell.x === Math.floor((event.clientX + x) / cellSize) && cell.y === Math.floor((event.clientY + y) / cellSize)) {
+            if (cell.x === Math.floor(event.clientX / cellSize + x) && cell.y === Math.floor(event.clientY / cellSize + y)) {
                 cells.delete(cell);
             }
         });
