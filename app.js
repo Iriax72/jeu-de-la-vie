@@ -3,10 +3,11 @@ const canvas = document.querySelector('#main-canvas');
 const ctx = canvas.getContext('2d');
 const gridCheckbox = document.querySelector('#grid');
 const creationModeCheckbox = document.querySelector('#creation-mode');
+const speedRange = document.querySelector('#speed');
 
 // User's settings
-const updateInterval = 1000; // [ms]
-const drawInterval = 100; // [ms]
+let updateInterval = speedRange.value; // [ms]
+let drawInterval = min(updateInterval, 100); // [ms]
 let cellSize = 20; // [px]
 
 // Initial state
@@ -61,6 +62,11 @@ canvas.addEventListener('click', (event) => {
             }
         });
     }
+});
+
+speedRange.addEventListener('change', () => {
+    updateInterval = 4000 / speedRange.value;
+    drawInterval = min(updateInterval, 100);
 });
 
 // Utilitaire
