@@ -3,6 +3,7 @@ const canvas = document.querySelector('#main-canvas');
 const ctx = canvas.getContext('2d');
 const gridCheckbox = document.querySelector('#grid');
 const creationModeCheckbox = document.querySelector('#creation-mode');
+const stopInput = document.querySelector('#stop');
 const speedRange = document.querySelector('#speed');
 
 // User's settings
@@ -70,8 +71,9 @@ speedRange.addEventListener('input', () => {
 
     clearInterval(updateTimer);
     clearInterval(drawTimer);
-    
+
     updateTimer = setInterval(() => {
+        if (stopInput.checked) return;
         update(cells);
     }, updateInterval);
 
@@ -192,6 +194,7 @@ function update(cells) {
 
 // Main loops
 let updateTimer = setInterval(() => {
+    if (stopInput.checked) return;
     update(cells);
 }, updateInterval);
 
