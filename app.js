@@ -42,7 +42,7 @@ canvas.addEventListener('pointermove', (event) => {
 });
 canvas.addEventListener('wheel', (event) => {
     cellSize -= 0.001 * event.deltaY;
-    cellSize = Math.max(3, cellSize);
+    cellSize = Math.max(3, Math.min(cellSize, 100));
 });
 
 canvas.addEventListener('click', (event) => {
@@ -121,11 +121,11 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
     // draw grid
     if (gridCheckbox.checked) {
         ctx.fillStyle = 'grey';
-        for (let i = 0; i < canvas.width / cellSize; i++) {
-            ctx.fillRect(i*cellSize, 0, 1, canvas.height);
+        for (let i = Math.floor(x) - 1; i < canvas.width / cellSize + 1; i++) {
+            ctx.fillRect(i * cellSize, 0, 1, canvas.height);
         }
-        for (let j = 0; j < canvas.height / cellSize; j++) {
-            ctx.fillRect(0, j*cellSize, canvas.width, 1);
+        for (let j = Math.floor(y) - 1; j < canvas.height / cellSize + 1; j++) {
+            ctx.fillRect(0, j * cellSize, canvas.width, 1);
         }
     }
 }
