@@ -64,9 +64,20 @@ canvas.addEventListener('click', (event) => {
     }
 });
 
-speedRange.addEventListener('change', () => {
+speedRange.addEventListener('input', () => {
     updateInterval = 4000 / speedRange.value;
     drawInterval = Math.min(updateInterval, 100);
+
+    clearInterval(updateTimer);
+    clearInterval(drawTimer);
+    
+    updateTimer = setInterval(() => {
+        update(cells);
+    }, updateInterval);
+
+    drawTimer = setInterval(() => {
+        draw(ctx, cellSize, x, y);
+    }, drawInterval);
 });
 
 // Utilitaire
@@ -180,10 +191,10 @@ function update(cells) {
 }
 
 // Main loops
-setInterval(() => {
+let updateTimer = setInterval(() => {
     update(cells);
 }, updateInterval);
 
-setInterval(() => {
+let drawTimer = setInterval(() => {
     draw(ctx, cellSize, x, y);
 }, drawInterval);
