@@ -7,7 +7,7 @@ const speedRange = document.querySelector('#speed');
 
 // User's settings
 let updateInterval = speedRange.value; // [ms]
-let drawInterval = min(updateInterval, 100); // [ms]
+let drawInterval = Math.min(updateInterval, 100); // [ms]
 let cellSize = 20; // [px]
 
 // Initial state
@@ -66,7 +66,7 @@ canvas.addEventListener('click', (event) => {
 
 speedRange.addEventListener('change', () => {
     updateInterval = 4000 / speedRange.value;
-    drawInterval = min(updateInterval, 100);
+    drawInterval = Math.min(updateInterval, 100);
 });
 
 // Utilitaire
