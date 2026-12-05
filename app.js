@@ -121,10 +121,10 @@ function draw(ctx, cellSize = 20, x = 0, y = 0) {
     // draw grid
     if (gridCheckbox.checked) {
         ctx.fillStyle = 'grey';
-        for (let i = Math.floor(x) - 1; i < canvas.width / cellSize + 1; i++) {
+        for (let i = x % 1; i < canvas.width / cellSize + 1; i++) {
             ctx.fillRect(i * cellSize, 0, 1, canvas.height);
         }
-        for (let j = Math.floor(y) - 1; j < canvas.height / cellSize + 1; j++) {
+        for (let j = y % 1; j < canvas.height / cellSize + 1; j++) {
             ctx.fillRect(0, j * cellSize, canvas.width, 1);
         }
     }
