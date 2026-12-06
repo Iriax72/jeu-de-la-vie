@@ -14,6 +14,8 @@ let cellSize = 20; // [px]
 // Initial state
 const startX = 0; // [px]
 const startY = 0; // [px]
+let mouseX = 0;
+let mouseY = 0;
 let mouseStartX = 0; // [px]
 let mouseStartY = 0; // [px]
 let x = startX / cellSize; // [cell]
@@ -35,9 +37,9 @@ canvas.addEventListener('pointerdown', (event) => {
     mouseStartY = event.clientY + y * cellSize;
 });
 canvas.addEventListener('pointermove', (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
     if (event.buttons === 1) {
-        const mouseX = event.clientX;
-        const mouseY = event.clientY;
         x = startX - (mouseX - mouseStartX) / cellSize;
         y = startY - (mouseY - mouseStartY) / cellSize;
     }
@@ -45,6 +47,10 @@ canvas.addEventListener('pointermove', (event) => {
 canvas.addEventListener('wheel', (event) => {
     cellSize -= 0.001 * event.deltaY;
     cellSize = Math.max(3, Math.min(cellSize, 100));
+
+    // centrer le zoom sur la souris
+    x -= (mouseX) / 2;
+    y -= (mouseY) / 2;
 });
 
 canvas.addEventListener('click', (event) => {
