@@ -10,14 +10,22 @@
 <body>
     <canvas id="main-canvas"></canvas>
     <form id="settings">
-        <input type="checkbox" id="grid">
-        <label for="grid">Afficher la grille</label>
-        <input type="checkbox" id="creation-mode">
-        <label for="creation-mode">Mode création</label>
-        <input type="checkbox" name="stop" id="stop">
-        <label for="stop">Arreter le temps</label>
-        <input type="range" id="speed" min="1" max="14" value="4">
-        <label for="speed">Vitesse</label>
+        <div>
+            <input type="checkbox" id="grid">
+            <label for="grid">Afficher la grille</label>
+        </div>
+        <div>
+            <input type="checkbox" id="creation-mode">
+            <label for="creation-mode">Mode création</label>
+        </div>
+        <div>
+            <input type="checkbox" name="stop" id="stop">
+            <label for="stop">Arreter le temps</label>
+        </div>
+        <div>
+            <input type="range" id="speed" min="1" max="14" value="4">
+            <label for="speed">Vitesse</label>
+        </div>
     </form>
 </body>
 </html>
