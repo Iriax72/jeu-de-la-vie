@@ -13,7 +13,11 @@ Piste d’amélioration:
 - Ajouter un système pour importer des structures pré-construites.
 
 ### Architecture
+
 |—- index.html
+
 |—- style.css
+
 |—- app.js
-|—- readme.md
+
+|—- README.md
