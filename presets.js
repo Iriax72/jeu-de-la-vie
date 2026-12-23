@@ -26,4 +26,4 @@ async function makeButtons() {
         container.appendChild(a);
     });
 }
-makeButtons();
+presets.then(makeButtons());
