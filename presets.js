@@ -18,12 +18,11 @@ alert('presets chargés')
 alert(presets)
 
 // Construire les bouttons
-async function makeButtons() {
+presets.then(() => {
     presets.forEach(preset => {
         const a = document.createElement('a');
         a.innerText = preset.name;
         a.href = './game.html';
         container.appendChild(a);
     });
-}
-presets.then(makeButtons());
+});
