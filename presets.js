@@ -7,7 +7,7 @@ fetch('./presets.json')
             alert('Erreur')
             throw new Error('Impossible de charger les presets');
         }
-        response => response.json()
+        return response.json()
     })
     .then(presets => {
         alert(presets);
@@ -23,4 +23,5 @@ fetch('./presets.json')
             alert('et de 1');
         });
         alert('fini !')
-    });
+    })
+    .catch(error => console.error(error));
