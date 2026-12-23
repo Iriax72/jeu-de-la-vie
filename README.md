@@ -10,14 +10,29 @@ Pas d’explication, l’interface me semble assez intuitive.
 
 Piste d’amélioration:
 - La grille se déplace dans me mauvais sens. La correction devrait être facile.
-- Ajouter un système pour importer des structures pré-construites.
+- Terminer système pour importer des structures pré-construites.
+- Remplir les feuilles css.
 
 ### Architecture
 
 |—- index.html
 
-|—- style.css
+|-- game.html
+
+|-- presets.html
+
+|-- css/
+
+     |—- presets.css
+
+     |-- index.css
+
+     |-- game.css
 
 |—- app.js
+
+|-- presets.js
+
+|-- presets.json
 
 |—- README.md
