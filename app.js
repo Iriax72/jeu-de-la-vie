@@ -3,6 +3,8 @@ import { presets, defaultPreset } from "./presets.js";
 // Params
 const params = new URLSearchParams(window.location.search);
 const presetParam = params.get('preset');
+alert(presetParam);
+alert(Object.hasOwn(presets, presetParam))
 const presetName = (presetParam && Object.hasOwn(presets, presetParam)) ? presetParam : defaultPreset;
 const preset = presets.find(p => p.name === presetName);
 
