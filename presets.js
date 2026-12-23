@@ -10,7 +10,7 @@ fetch('./presets.json')
         response => response.json()
     })
     .then(presets => {
-        alert('.then()')
+        alert(presets);
         presets.forEach(preset => {
             alert(1)
             const a = document.createElement('a');
