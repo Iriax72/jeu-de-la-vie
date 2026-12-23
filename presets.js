@@ -10,8 +10,6 @@ async function chargePresets() {
     return await response.json();
 }
 const presets = chargePresets();
-alert('presets chargés')
-alert(presets)
 
 // Construire les bouttons
 presets.then(() => {
@@ -21,5 +19,7 @@ presets.then(() => {
         a.innerText = preset.name;
         a.href = './game.html';
         container.appendChild(a);
+        alert('et de 1');
     });
+    alert('fini !')
 });
