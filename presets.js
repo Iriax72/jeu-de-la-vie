@@ -2,7 +2,7 @@
 const container = document.querySelector('#container');
 alert('on a le c')
 // Charger les presets
-function chargePresets() {
+async function chargePresets() {
     alert(1)
     const response = await fetch('./presets.json');
     alert(2)
@@ -18,9 +18,12 @@ alert('presets chargés')
 alert(presets)
 
 // Construire les bouttons
-presets.forEach(preset => {
-    const a = document.createElement('a');
-    a.innerText = preset.name;
-    a.href = './game.html';
-    container.appendChild(a);
-})
+async function makeButtons() {
+    presets.forEach(preset => {
+        const a = document.createElement('a');
+        a.innerText = preset.name;
+        a.href = './game.html';
+        container.appendChild(a);
+    });
+}
+makeButtons();
