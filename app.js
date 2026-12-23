@@ -3,7 +3,8 @@ import { presets, defaultPreset } from "./presets.js";
 // Params
 const params = new URLSearchParams(window.location.search);
 const presetParam = params.get('preset');
-const preset = (presetParam && Object.hasOwn(presets, presetParam)) ? presetParam : defaultPreset;
+const presetName = (presetParam && Object.hasOwn(presets, presetParam)) ? presetParam : defaultPreset;
+const preset = presets.find(p => p.name === presetName);
 
 // DOM ref
 const canvas = document.querySelector('#main-canvas');
@@ -29,7 +30,7 @@ let x = startX / cellSize; // [cell]
 let y = startY / cellSize; // [cell]
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
-const cells = presets[preset].initialState;
+const cells = new Set(preset.initialState);
 
 // EventListeners pour l'interface user
 canvas.addEventListener('pointerdown', (event) => {
