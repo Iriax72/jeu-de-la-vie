@@ -9,7 +9,7 @@ async function chargePresets() {
     }
     return await response.json();
 }
-const presets = chargePresets();
+const presets = JSON.parse(chargePresets());
 
 // Construire les bouttons
 presets.then(() => {
