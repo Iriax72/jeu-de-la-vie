@@ -1,15 +1,21 @@
 // DOM ref
 const container = document.querySelector('#container');
-
+alert('on a le c')
 // Charger les presets
 function chargePresets() {
+    alert(1)
     const response = await fetch('./presets.json');
+    alert(2)
     if (!response.ok) {
+        alert('Erreur')
         throw new Error('Impossible de charger les presets');
     }
+    alert(3)
     return await response.json();
 }
 const presets = chargePresets();
+alert('presets chargés')
+alert(presets)
 
 // Construire les bouttons
 presets.forEach(preset => {
