@@ -10,8 +10,9 @@ Pas d’explication, l’interface me semble assez intuitive.
 
 Piste d’amélioration:
 - La grille se déplace dans me mauvais sens. La correction devrait être facile.
-- Terminer système pour importer des structures pré-construites.
-- Remplir les feuilles css.
+- Ajouter des structures prconstruires
+- Améliorer la feuille CSS du menu (/css/menu.css).
+- Corriger la disparition de certaines cellules, visible au bout de quelques génération avec le preset HWSS. (Ptt dû à des doublons mals filtrés qui comptent pour 2 cellules voisines vivantes)
 
 ### Architecture
 
