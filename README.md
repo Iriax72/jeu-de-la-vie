@@ -19,20 +19,18 @@ Piste d’amélioration:
 
 |-- game.html
 
-|-- presets.html
+|-- menu.html
 
 |-- css/
 
-     |—- presets.css
-
-     |-- index.css
+     |—- menu.css
 
      |-- game.css
 
 |—- app.js
 
-|-- presets.js
+|-- menu.js
 
-|-- presets.json
+|-- presets.js
 
 |—- README.md
