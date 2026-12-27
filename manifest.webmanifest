@@ -1,0 +1,25 @@
+{
+    "name": "Le Jeu de la Vie de Conway",
+    "short_name": "Jeu de la Vie",
+    "description": "Un site web qui reproduit le Jeu de la Vie de Conway. On peux y importer diverses structures préconstruites pour faciliter la découverte de cet univers fascinant.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#696969",
+    "theme_color": "#fff",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "./assets/icon191.png",
+            "sizes": "191x191",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "./assets/icon495.png",
+            "sizes": "495x495",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

@@ -29,6 +29,8 @@ Piste d’amélioration:
 
      |-- game.css
 
+|-- manifest.webmanifest
+
 |—- app.js
 
 |-- menu.js
@@ -37,6 +39,8 @@ Piste d’amélioration:
 
 |—- assets/
 
-    |-- icon.webp
+    |-- icon191.png
+
+    |-- icon495.png
 
 |—- README.md
