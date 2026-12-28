@@ -1,14 +1,18 @@
 // Fichier généré en partie par IA
 
-const CACHE_NAME = "jeu-de-la-vie-v1";
+const CACHE_NAME = "jeu-de-la-vie-v2";
 const ASSETS = [
   "./index.html",
+  "./menu.html",
+  "./game.html",
   "./css/menu.css",
+  "./css/game.css",
   "./assets/icon191.png",
   "./assets/icon495.png",
   "./manifest.webmanifest",
   "./presets.js",
   "./PWA.js",
+  "./game.js",
   "./menu.js"
 ];
 
