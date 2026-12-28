@@ -1,5 +1,5 @@
-import { registerPWA } from "./PWA.js";
-import { presets } from './presets.js';
+import { registerPWA } from "./js/PWA.js";
+import { presets } from './js/presets.js';
 
 window.addEventListener('load', () => {registerPWA();});
 

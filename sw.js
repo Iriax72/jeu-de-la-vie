@@ -1,19 +1,19 @@
 // Fichier généré en partie par IA
 
-const CACHE_NAME = "jeu-de-la-vie-v2";
+const CACHE_NAME = "jeu-de-la-vie-v3";
 const ASSETS = [
   "./index.html",
-  "./menu.html",
-  "./game.html",
+  "./pages/menu.html",
+  "./pages/game.html",
   "./css/menu.css",
   "./css/game.css",
   "./assets/icon191.png",
   "./assets/icon495.png",
   "./manifest.webmanifest",
-  "./presets.js",
-  "./PWA.js",
-  "./game.js",
-  "./menu.js"
+  "./js/presets.js",
+  "./js/PWA.js",
+  "./js/app.js",
+  "./js/menu.js"
 ];
 
 self.addEventListener("install", (event) => {

@@ -13,15 +13,16 @@ Piste d’amélioration:
 - Ajouter des structures prconstruires
 - Améliorer la feuille CSS du menu (/css/menu.css).
 - Corriger la disparition de certaines cellules, visible au bout de quelques génération avec le preset HWSS. (Ptt dû à des doublons mals filtrés qui comptent pour 2 cellules voisines vivantes)
-- Ajouter un Service worker pour la gestion du cache, des MàJ, et du temps de chargement potentiel à chaque requete.
 
 ### Architecture
 
 |—- index.html
 
-|-- game.html
+|-- pages/
 
-|-- menu.html
+    |-- game.html
+
+    |-- menu.html
 
 |-- css/
 
@@ -31,11 +32,17 @@ Piste d’amélioration:
 
 |-- manifest.webmanifest
 
-|—- app.js
+|-- sw.js
 
-|-- menu.js
+|-- js/
 
-|-- presets.js
+    |—- app.js
+
+    |-- menu.js
+
+    |-- presets.js
+
+    |-- PWA.js
 
 |—- assets/
 

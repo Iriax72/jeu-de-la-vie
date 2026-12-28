@@ -1,5 +1,5 @@
-import { registerPWA } from "./PWA.js";
-import { presets, defaultPreset } from "./presets.js";
+import { registerPWA } from "./js/PWA.js";
+import { presets, defaultPreset } from "./js/presets.js";
 
 // Mettre en place le cache
 window.addEventListener('load', () => {registerPWA();});
