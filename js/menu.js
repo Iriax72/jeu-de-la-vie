@@ -1,7 +1,7 @@
 import { registerPWA } from "./js/PWA.js";
 import { presets } from './js/presets.js';
 
-window.addEventListener('load', () => {registerPWA();});
+registerPWA();
 
 const container = document.querySelector('#btns-container');
 
