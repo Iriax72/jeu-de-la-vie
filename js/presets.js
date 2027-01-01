@@ -42,7 +42,7 @@ export const presets = [
         ]
     },
     {
-        name: "Clock 2",
+        name: "Clock 4",
         initialState: [
             {x: 0, y: 2},
             {x: 0, y: 3},
