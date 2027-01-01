@@ -1,8 +1,4 @@
-import { registerPWA } from "./js/PWA.js";
-import { presets, defaultPreset } from "./js/presets.js";
-
-// Mettre en place le cache
-registerPWA();
+import { presets, defaultPreset } from "./presets.js";
 
 // Params
 const params = new URLSearchParams(window.location.search);

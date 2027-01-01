@@ -1,7 +1,4 @@
-import { registerPWA } from "./js/PWA.js";
-import { presets } from './js/presets.js';
-
-registerPWA();
+import { presets } from './presets.js';
 
 const container = document.querySelector('#btns-container');
 
