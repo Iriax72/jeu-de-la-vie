@@ -4,8 +4,8 @@ export const presets = [
     {
         name: "Natures mortes",
         initialState: [
-            {x: 6, y: 6},
-            {x: 6, y: 7},
+            {x: 8, y: 6},
+            {x: 8, y: 7},
             {x: 7, y: 6},
             {x: 7, y: 7},
 
